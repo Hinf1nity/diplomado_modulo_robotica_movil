@@ -1,3 +1,5 @@
+from glob import glob
+import os
 from setuptools import find_packages, setup
 
 package_name = 'dqn_robot_navigation'
@@ -10,6 +12,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -25,6 +28,8 @@ setup(
     entry_points={
         'console_scripts': [
             'odom_resetter = dqn_robot_navigation.reset_stage:main',
+            'train_node = dqn_robot_navigation.train_node:main',
+            'test_node = dqn_robot_navigation.test_node:main',
         ],
     },
 )
