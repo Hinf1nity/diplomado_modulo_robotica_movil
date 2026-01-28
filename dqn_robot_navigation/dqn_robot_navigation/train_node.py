@@ -7,6 +7,7 @@ from dqn_robot_navigation.environment import TurtleBot3Env
 from dqn_robot_navigation.state_processor import StateProcessor
 from datetime import datetime
 import os
+from time import sleep
 
 
 class DQNTrainingNode(Node):
@@ -33,7 +34,7 @@ class DQNTrainingNode(Node):
             epsilon_min=0.01,
             epsilon_decay=0.995,
             memory_size=10000,
-            batch_size=64
+            batch_size=64,
         )
 
         # Logging
@@ -63,6 +64,7 @@ class DQNTrainingNode(Node):
             # Reset environment
             self.env.reset(random_goal=True)
             rclpy.spin_once(self.env, timeout_sec=0.5)
+            sleep(0.5)  # Allow some time after reset
 
             state = self.get_processed_state()
             episode_reward = 0

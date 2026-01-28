@@ -18,7 +18,7 @@ class TurtleBot3Env(Node):
         # Publishers and Subscribers
         self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.scan_sub = self.create_subscription(LaserScan, '/base_scan',
-                                                 self.scan_callback, 10)
+                                                 self.scan_callback, 5)
         self.odom_sub = self.create_subscription(Odometry, '/odom/sim',
                                                  self.odom_callback, 10)
 
@@ -193,6 +193,8 @@ class TurtleBot3Env(Node):
         rclpy.spin_once(self, timeout_sec=0.5)
 
         self.last_distance = self.distance_to_goal()
+        self.scan_data = [
+            x + 0.1 for x in self.scan_data] if self.scan_data else None
 
         return self.get_state()
 
