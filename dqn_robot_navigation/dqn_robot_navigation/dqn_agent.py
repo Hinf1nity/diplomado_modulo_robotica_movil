@@ -49,7 +49,7 @@ class DQNAgent:
 
         # Q-network (main network)
         self.q_network = MLPRegressor(
-            hidden_layer_sizes=(128, 128),
+            hidden_layer_sizes=(64, 128, 64),  # (128, 128)
             activation='relu',
             solver='adam',
             learning_rate_init=learning_rate,
@@ -60,7 +60,7 @@ class DQNAgent:
 
         # Target network
         self.target_network = MLPRegressor(
-            hidden_layer_sizes=(128, 128),
+            hidden_layer_sizes=(64, 128, 64),  # (128, 128)
             activation='relu',
             solver='adam',
             learning_rate_init=learning_rate,

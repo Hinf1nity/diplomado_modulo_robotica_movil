@@ -1,6 +1,6 @@
 import launch
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, TimerAction
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -22,6 +22,7 @@ def generate_launch_description():
             'use_stamped_velocity': 'false',
         }.items(),
     )
+
     return launch.LaunchDescription([
         stage_ros2_launch,
         Node(
@@ -30,10 +31,13 @@ def generate_launch_description():
             name='odom_resetter',
             output='screen',
         ),
-        Node(
-            package='dqn_robot_navigation',
-            executable='train_node',
-            name='train_node',
-            output='screen',
+        TimerAction(
+            period=2.,
+            actions=[Node(
+                package='dqn_robot_navigation',
+                executable='train_node',
+                name='train_node',
+                output='screen',
+            )],
         ),
     ])

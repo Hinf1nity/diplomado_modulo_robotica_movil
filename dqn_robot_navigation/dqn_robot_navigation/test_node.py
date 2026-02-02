@@ -44,12 +44,12 @@ class DQNTestNode(Node):
         for episode in range(n_episodes):
             self.env.reset(random_goal=True)
             rclpy.spin_once(self.env, timeout_sec=0.5)
-            sleep(0.5)  # Allow some time after reset
+            # sleep(0.5)  # Allow some time after reset
 
             state = self.get_processed_state()
             episode_reward = 0
 
-            for step in range(500):
+            for step in range(650):
                 action = self.agent.act(state, training=False)
                 _, reward, done = self.env.step(action)
                 state = self.get_processed_state()

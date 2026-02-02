@@ -17,8 +17,8 @@ class DQNTrainingNode(Node):
         super().__init__('dqn_training_node')
 
         # Training parameters
-        self.n_episodes = 500
-        self.max_steps_per_episode = 500
+        self.n_episodes = 550  # 500
+        self.max_steps_per_episode = 650  # 500
         self.state_size = 12  # 10 LiDAR bins + 2 goal info
         self.action_size = 5
 
@@ -64,7 +64,6 @@ class DQNTrainingNode(Node):
             # Reset environment
             self.env.reset(random_goal=True)
             rclpy.spin_once(self.env, timeout_sec=0.5)
-            sleep(0.5)  # Allow some time after reset
 
             state = self.get_processed_state()
             episode_reward = 0
