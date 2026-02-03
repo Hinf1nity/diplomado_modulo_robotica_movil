@@ -37,6 +37,9 @@ Para evaluar el modelo entrenado y ver cómo se comporta el robot:
 ros2 launch dqn_robot_navigation test_dqn.launch.py model_path:=<direccion_hacia_tu_modelo>
 ```
 
+## Modelo Final
+Dentro de la carpeta assets se encuentra la carpeta de los modelos guardados a lo largo del entrenamiento, al igual que una imagen donde se encuetran las gráficas del entrenamiento. EL usado para realizar las pruebas es model_final.pkl.
+
 ## Herramientas Útiles
 
 Comandos útiles para la gestión del entorno durante el desarrollo:
