@@ -1,12 +1,13 @@
 import launch
 from launch_ros.actions import Node
 from launch.actions import IncludeLaunchDescription, TimerAction
-from launch.substitutions import PathJoinSubstitution
+from launch.substitutions import PathJoinSubstitution, LaunchConfiguration
 from launch_ros.substitutions import FindPackageShare
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
 def generate_launch_description():
+    algorithm = LaunchConfiguration('algorithm', default='DQN')
     pkg_name = 'stage_ros2'
     inclide_launch_file = PathJoinSubstitution([
         FindPackageShare(pkg_name),
@@ -38,6 +39,7 @@ def generate_launch_description():
                 executable='train_node',
                 name='train_node',
                 output='screen',
+                arguments=[algorithm],
             )],
         ),
     ])
