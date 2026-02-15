@@ -100,7 +100,7 @@ class DQNTrainingNode(Node):
 
                     # Store experience
                     self.agent.remember(state, action, reward,
-                                        value_pred, log_prob_action)
+                                        value_pred, log_prob_action, done=done)
                     episode_reward += reward
                     state = next_state
 

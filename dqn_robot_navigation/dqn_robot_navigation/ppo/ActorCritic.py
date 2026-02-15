@@ -53,6 +53,7 @@ class AgentPPO():
         self.rewards = []
         self.values = []
         self.actions_log_probability = []
+        self.dones = []
         self.ppo_epochs = ppo_epochs
         self.discount_factor = discount_factor
         self.epsilon = epsilon
@@ -73,12 +74,13 @@ class AgentPPO():
             log_prob_action = dist.log_prob(action)
         return action, log_prob_action, value_pred
 
-    def remember(self, state, action, reward, value, actions_log_probability):
+    def remember(self, state, action, reward, value, actions_log_probability, done):
         self.states.append(state)
         self.actions.append(action)
         self.rewards.append(reward)
         self.values.append(value)
         self.actions_log_probability.append(actions_log_probability)
+        self.dones.append(done)
 
     def clear_memory(self):
         self.states = []
@@ -164,7 +166,9 @@ class AgentPPO():
     def calculate_returns(self, discount_factor):
         returns = []
         cumulative_reward = 0
-        for r in reversed(self.rewards):
+        for r, done in zip(reversed(self.rewards), reversed(self.dones)):
+            if done:
+                cumulative_reward = 0
             cumulative_reward = r + cumulative_reward * discount_factor
             returns.insert(0, cumulative_reward)
         returns = torch.tensor(returns)
